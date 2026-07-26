@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LibraX Library Management System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- =========================
+        NAVBAR
+========================= -->
+
+<header>
+
+    <div class="logo">
+
+        <i class="fa-solid fa-book-open"></i>
+
+        LibraX
+
+    </div>
+
+    <nav>
+
+        <a onclick="showPage('home')">
+            Home
+        </a>
+
+        <a onclick="showPage('dashboard')">
+            Dashboard
+        </a>
+
+        <a onclick="showPage('books')">
+            Books
+        </a>
+
+        <a onclick="showPage('issue')">
+            Issue
+        </a>
+
+        <a onclick="showPage('digital')">
+            Digital
+        </a>
+
+        <a onclick="showPage('login')">
+            Login
+        </a>
+
+        <button id="darkBtn">
+
+            🌙
+
+        </button>
+
+    </nav>
+
+</header>
+
+<!-- =========================
+            HOME
+========================= -->
+
+<section id="home" class="page active">
+
+    <div class="hero">
+
+        <div>
+
+            <h1>
+
+                Smart Library Management System
+
+            </h1>
+
+            <p>
+
+                Manage books, students, issue records,
+                return records and digital resources
+                in one smart platform.
+
+            </p>
+
+            <button onclick="showPage('login')">
+
+                Get Started
+
+            </button>
+
+        </div>
+
+        <i class="fa-solid fa-building-columns hero-icon"></i>
+
+    </div>
+
+    <!-- Home Cards -->
+
+    <div class="features">
+
+        <div class="feature-card">
+
+            <i class="fa-solid fa-book"></i>
+
+            <h3 id="homeBookCount">
+
+                0
+
+            </h3>
+
+            <p>
+
+                Total Books
+
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <i class="fa-solid fa-users"></i>
+
+            <h3 id="homeStudentCount">
+
+                0
+
+            </h3>
+
+            <p>
+
+                Students
+
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <i class="fa-solid fa-book-reader"></i>
+
+            <h3 id="homeIssueCount">
+
+                0
+
+            </h3>
+
+            <p>
+
+                Issued Books
+
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+            <h3 id="homeAvailableCount">
+
+                0
+
+            </h3>
+
+            <p>
+
+                Available Books
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- =========================
+        DASHBOARD
+========================= -->
+
+<section id="dashboard" class="page">
+
+    <h1 class="title">
+        Admin Dashboard
+    </h1>
+
+    <div class="cards">
+
+        <!-- Total Books -->
+        <div class="card">
+
+            <i class="fa-solid fa-book"></i>
+
+            <h2 id="totalBook">0</h2>
+
+            <p>Total Books</p>
+
+        </div>
+
+        <!-- Available Books -->
+        <div class="card">
+
+            <i class="fa-solid fa-book-open"></i>
+
+            <h2 id="availableBook">0</h2>
+
+            <p>Available Books</p>
+
+        </div>
+
+        <!-- Issued Books -->
+        <div class="card">
+
+            <i class="fa-solid fa-book-reader"></i>
+
+            <h2 id="issueCount">0</h2>
+
+            <p>Issued Books</p>
+
+        </div>
+
+        <!-- Students -->
+        <div class="card">
+
+            <i class="fa-solid fa-users"></i>
+
+            <h2 id="studentCount">0</h2>
+
+            <p>Total Students</p>
+
+        </div>
+
+        <!-- Fine Collection -->
+        <div class="card">
+
+            <i class="fa-solid fa-indian-rupee-sign"></i>
+
+            <h2 id="fineCollection">₹0</h2>
+
+            <p>Fine Collection</p>
+
+        </div>
+
+    </div>
+
+    <br><br>
+
+    <h2 class="title">
+        Recent Activity
+    </h2>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Student</th>
+
+                <th>Book</th>
+
+                <th>Issue Date</th>
+
+                <th>Status</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="recentActivity">
+
+            <tr>
+
+                <td colspan="4" style="text-align:center;">
+                    No Recent Activity
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+    <br><br>
+
+    <h2 class="title">
+        Library Statistics
+    </h2>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <i class="fa-solid fa-book"></i>
+
+            <h2 id="dashboardBooks">0</h2>
+
+            <p>Books Added</p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-arrow-right-arrow-left"></i>
+
+            <h2 id="dashboardTransactions">0</h2>
+
+            <p>Total Transactions</p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-clock"></i>
+
+            <h2 id="pendingReturn">0</h2>
+
+            <p>Pending Returns</p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+            <h2 id="returnedBooks">0</h2>
+
+            <p>Returned Books</p>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- =========================
+        BOOK MANAGEMENT
+========================= -->
+
+<section id="books" class="page">
+
+    <h1 class="title">
+        Book Management
+    </h1>
+
+    <!-- Add Book -->
+
+    <div class="book-form">
+
+        <input
+            id="bookName"
+            type="text"
+            placeholder="Book Name">
+
+        <input
+            id="author"
+            type="text"
+            placeholder="Author Name">
+
+        <select id="category">
+
+            <option value="Programming">Programming</option>
+            <option value="Database">Database</option>
+            <option value="Networking">Networking</option>
+            <option value="Artificial Intelligence">Artificial Intelligence</option>
+            <option value="Data Science">Data Science</option>
+            <option value="Cyber Security">Cyber Security</option>
+            <option value="Novel">Novel</option>
+            <option value="Science">Science</option>
+            <option value="History">History</option>
+
+        </select>
+
+        <button onclick="addBook()">
+
+            <i class="fa-solid fa-plus"></i>
+
+            Add Book
+
+        </button>
+
+    </div>
+
+    <br>
+
+    <!-- Search -->
+
+    <div class="search-box">
+
+        <input
+            id="search"
+            type="text"
+            placeholder="🔍 Search Book..."
+            onkeyup="searchBook()">
+
+    </div>
+
+    <br>
+
+    <!-- Book Table -->
+
+    <table class="book-table">
+
+        <thead>
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>Book Name</th>
+
+                <th>Author</th>
+
+                <th>Category</th>
+
+                <th>Status</th>
+
+                <th>Actions</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="bookList">
+
+            <tr>
+
+                <td colspan="6" style="text-align:center;">
+
+                    No Books Available
+
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</section>
+<!-- =========================
+        ISSUE / RETURN
+========================= -->
+
+<section id="issue" class="page">
+
+    <h1 class="title">
+        Issue / Return Book
+    </h1>
+
+    <!-- Issue Form -->
+
+    <div class="issue-box">
+
+        <input
+            id="studentName"
+            type="text"
+            placeholder="Enter Student Name">
+
+        <input
+            id="bookId"
+            type="number"
+            placeholder="Enter Book ID">
+
+        <button onclick="issueBookFromForm()">
+
+            <i class="fa-solid fa-book"></i>
+
+            Issue Book
+
+        </button>
+
+        <button onclick="returnBookFromForm()">
+
+            <i class="fa-solid fa-rotate-left"></i>
+
+            Return Book
+
+        </button>
+
+    </div>
+
+    <br>
+
+    <!-- Issue History -->
+
+    <h2 class="title">
+        Issue History
+    </h2>
+
+    <table class="issue-table">
+
+        <thead>
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>Student Name</th>
+
+                <th>Book Name</th>
+
+                <th>Issue Date</th>
+
+                <th>Return Date</th>
+
+                <th>Status</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="issueHistory">
+
+            <tr>
+
+                <td colspan="6" style="text-align:center;">
+
+                    No Issue Records
+
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+    <br><br>
+
+    <!-- Pending Books -->
+
+    <h2 class="title">
+        Pending Books
+    </h2>
+
+    <table class="pending-table">
+
+        <thead>
+
+            <tr>
+
+                <th>Student Name</th>
+
+                <th>Book Name</th>
+
+                <th>Issue Date</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="pendingBooks">
+
+            <tr>
+
+                <td colspan="3" style="text-align:center;">
+
+                    No Pending Books
+
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</section>
+<!-- =========================
+        DIGITAL LIBRARY
+========================= -->
+
+<section id="digital" class="page">
+
+    <h1 class="title">
+        Digital Library
+    </h1>
+
+    <div class="digital">
+
+        <i class="fa-solid fa-file-pdf digital-icon"></i>
+
+        <h2>E-Book Collection</h2>
+
+        <p>
+            Read, Download and Manage Digital Books.
+        </p>
+
+        <button onclick="showToast('Coming Soon')">
+
+            <i class="fa-solid fa-download"></i>
+
+            Open Library
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+            LOGIN
+========================= -->
+
+<section id="login" class="page">
+
+    <div class="login-box">
+
+        <h1>
+
+            <i class="fa-solid fa-user-shield"></i>
+
+            Admin Login
+
+        </h1>
+
+        <input
+            id="username"
+            type="text"
+            placeholder="Username">
+
+        <input
+            id="password"
+            type="password"
+            placeholder="Password">
+
+        <button onclick="login()">
+
+            <i class="fa-solid fa-right-to-bracket"></i>
+
+            Login
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+            FOOTER
+========================= -->
+
+<footer>
+
+    <h2>
+
+        <i class="fa-solid fa-book-open"></i>
+
+        LibraX Library Management System
+
+    </h2>
+
+    <p>
+
+        Library Management Using Flask + SQLite
+
+    </p>
+
+    <p>
+
+        © 2026 All Rights Reserved
+
+    </p>
+
+</footer>
+
+
+<!-- Toast -->
+
+<div id="toast"></div>
+
+
+<!-- Script -->
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

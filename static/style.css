@@ -1,0 +1,727 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+
+body{
+
+    background:#f1f5f9;
+    color:#1e293b;
+    transition:.4s;
+
+}
+
+
+header{
+
+    height:75px;
+    background:#0f172a;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 8%;
+    position:sticky;
+    top:0;
+    z-index:1000;
+
+}
+
+
+
+.logo{
+
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+
+}
+
+
+.logo i{
+
+    color:#38bdf8;
+
+}
+
+
+nav a{
+
+    color:white;
+    text-decoration:none;
+    margin:0 12px;
+    cursor:pointer;
+    transition:.3s;
+
+}
+
+
+nav a:hover{
+
+    color:#38bdf8;
+
+}
+
+
+
+#darkBtn{
+
+    border:none;
+    background:#38bdf8;
+    padding:8px 15px;
+    border-radius:20px;
+    cursor:pointer;
+
+}
+
+
+
+
+
+
+
+/* Page */
+
+
+.page{
+
+    display:none;
+    min-height:90vh;
+    padding:40px 8%;
+    animation:fade .5s;
+
+}
+
+
+.page.active{
+
+    display:block;
+
+}
+
+
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+transform:translateY(20px);
+
+}
+
+
+to{
+
+opacity:1;
+
+}
+
+}
+
+
+
+
+
+
+
+
+/* Hero */
+
+
+.hero{
+
+    background:
+    linear-gradient(135deg,#0f172a,#2563eb);
+
+    color:white;
+
+    min-height:450px;
+
+    border-radius:25px;
+
+    display:flex;
+
+    justify-content:space-around;
+
+    align-items:center;
+
+    padding:50px;
+
+}
+
+
+
+.hero h1{
+
+    font-size:48px;
+
+    margin-bottom:20px;
+
+}
+
+
+.hero p{
+
+    font-size:18px;
+
+    line-height:1.6;
+
+}
+
+
+
+.hero button,
+button{
+
+    margin-top:20px;
+
+    padding:12px 28px;
+
+    border:none;
+
+    border-radius:30px;
+
+    background:#0284c7;
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+
+
+button:hover{
+
+    transform:scale(1.08);
+
+}
+
+
+
+.hero-icon{
+
+    font-size:160px;
+
+    animation:move 3s infinite;
+
+}
+
+
+
+@keyframes move{
+
+50%{
+
+transform:translateY(-20px);
+
+}
+
+}
+
+
+
+
+
+
+
+/* Feature */
+
+
+.features{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:25px;
+
+    margin-top:40px;
+
+}
+
+
+
+.features div{
+
+    background:white;
+
+    padding:30px;
+
+    text-align:center;
+
+    border-radius:20px;
+
+    box-shadow:0 10px 25px #ddd;
+
+}
+
+
+.features i{
+
+    font-size:45px;
+
+    color:#2563eb;
+
+}
+
+
+
+
+
+
+
+
+
+/* Dashboard */
+
+
+.title{
+
+    text-align:center;
+
+    margin:30px;
+
+    color:#0f172a;
+
+}
+
+
+
+.cards{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:25px;
+
+}
+
+
+
+.card{
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    box-shadow:0 10px 25px #ddd;
+
+    transition:.3s;
+
+}
+
+
+.card:hover{
+
+    transform:translateY(-10px);
+
+}
+
+
+
+.card i{
+
+    color:#2563eb;
+
+    font-size:45px;
+
+}
+
+
+
+.card h2{
+
+    font-size:35px;
+
+    margin:15px;
+
+}
+
+
+
+
+
+
+
+
+
+/* Forms */
+
+
+.book-form,
+.issue-box,
+.login-box{
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    box-shadow:0 10px 25px #ddd;
+
+    text-align:center;
+
+}
+
+
+
+input,
+select{
+
+    padding:14px;
+
+    margin:10px;
+
+    border-radius:10px;
+
+    border:1px solid #ccc;
+
+}
+
+
+
+
+
+
+
+
+
+/* Search */
+
+
+#search{
+
+    display:block;
+
+    margin:30px auto;
+
+    width:300px;
+
+}
+
+
+
+
+
+
+
+/* Table */
+
+
+table{
+
+    width:100%;
+
+    background:white;
+
+    border-collapse:collapse;
+
+    box-shadow:0 10px 25px #ddd;
+
+}
+
+
+
+th{
+
+    background:#0f172a;
+
+    color:white;
+
+    padding:15px;
+
+}
+
+
+
+td{
+
+    padding:15px;
+
+    text-align:center;
+
+    border-bottom:1px solid #ddd;
+
+}
+
+
+
+.available{
+
+    color:green;
+
+    font-weight:bold;
+
+}
+
+
+
+.issued{
+
+    color:red;
+
+    font-weight:bold;
+
+}
+
+
+
+
+
+
+
+
+
+/* Digital */
+
+
+.digital{
+
+    background:white;
+
+    width:320px;
+
+    margin:auto;
+
+    padding:40px;
+
+    text-align:center;
+
+    border-radius:25px;
+
+    box-shadow:0 10px 25px #ddd;
+
+}
+
+
+
+.digital i{
+
+    font-size:70px;
+
+    color:red;
+
+}
+
+
+
+
+
+
+
+
+
+/* Login */
+
+
+.login-box{
+
+    width:350px;
+
+    margin:auto;
+
+}
+
+
+
+
+
+
+
+/* Footer */
+
+
+footer{
+
+    background:#0f172a;
+
+    color:white;
+
+    text-align:center;
+
+    padding:30px;
+
+}
+
+
+
+
+
+
+
+
+
+/* DARK MODE */
+
+
+.dark{
+
+    background:#020617;
+
+    color:white;
+
+}
+
+
+.dark .card,
+.dark .features div,
+.dark .book-form,
+.dark .issue-box,
+.dark .login-box,
+.dark .digital,
+.dark table{
+
+    background:#1e293b;
+
+    color:white;
+
+}
+
+
+
+.dark .title{
+
+    color:white;
+
+}
+
+
+
+
+
+
+
+
+
+/* TOAST POPUP */
+
+
+#toast{
+
+    position:fixed;
+
+    top:90px;
+
+    right:30px;
+
+    background:#0f172a;
+
+    color:white;
+
+    padding:15px 25px;
+
+    border-radius:12px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.3);
+
+    display:none;
+
+    z-index:2000;
+
+    font-size:16px;
+
+}
+
+
+
+#toast.show{
+
+    display:block;
+
+    animation:toast .5s;
+
+}
+
+
+
+
+@keyframes toast{
+
+
+from{
+
+transform:translateX(100px);
+
+opacity:0;
+
+}
+
+
+to{
+
+transform:translateX(0);
+
+opacity:1;
+
+}
+
+
+}
+
+
+
+
+
+
+
+
+/* Mobile */
+
+
+@media(max-width:900px){
+
+
+nav a{
+
+display:none;
+
+}
+
+
+
+.hero{
+
+flex-direction:column;
+
+text-align:center;
+
+}
+
+
+
+.cards{
+
+grid-template-columns:1fr;
+
+}
+
+
+
+.features{
+
+grid-template-columns:1fr;
+
+}
+
+
+
+.hero h1{
+
+font-size:35px;
+
+}
+
+
+}
